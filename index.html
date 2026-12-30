@@ -744,15 +744,26 @@
           resumoBox.hidden = false;
         }
 
+        var gifBlobs = {};
         function restartGif(box) {
-          // Reinicia o GIF do primeiro frame: troca o <img> por um clone,
-          // assim o Escobar sempre começa no "Não foi dessa vez." a cada
-          // Conferir (sem isso ele aparece no ponto do loop em que estava).
+          // Reinicia o GIF do primeiro frame a cada Conferir, assim o
+          // Escobar sempre começa no "Não foi dessa vez.". Clonar o <img>
+          // com o mesmo src não reinicia no Safari (ele reaproveita a
+          // animação em cache); por isso o GIF vira Blob em memória e o
+          // <img> é reapontado pra uma URL nova desse Blob a cada vez.
           if (!box) return;
           var img = box.querySelector('img.invite-photo');
           if (!img) return;
-          var clone = img.cloneNode(false);
-          img.parentNode.replaceChild(clone, img);
+          var key = box.id;
+          if (!gifBlobs[key]) {
+            var src = img.getAttribute('src');
+            fetch(src).then(function (r) { return r.blob(); }).then(function (blob) {
+              gifBlobs[key] = blob;
+              img.src = URL.createObjectURL(blob);
+            }).catch(function () { img.src = src; });
+          } else {
+            img.src = URL.createObjectURL(gifBlobs[key]);
+          }
         }
 
         function updateOutcome(best) {
