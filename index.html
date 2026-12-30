@@ -876,7 +876,8 @@
           if (resumoBox) resumoBox.hidden = true;
           resultBox.hidden = false;
           resultBox.classList.add('is-error');
-          bestScore.textContent = 'Maior pontuação: —';
+          bestScore.textContent = '';
+          bestScore.hidden = true;
           resultMessage.hidden = false;
           resultMessage.textContent = 'Confira as dezenas: digite exatamente 6 números diferentes, de 1 a 60.';
           renderBlank();
@@ -925,6 +926,7 @@
             return Math.max(highest, hits);
           }, 0);
 
+          bestScore.hidden = false;
           bestScore.textContent = 'Maior pontuação: ' + best;
           var msg = messageFor(best);
           resultMessage.textContent = msg;
