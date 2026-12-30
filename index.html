@@ -744,12 +744,24 @@
           resumoBox.hidden = false;
         }
 
+        function restartGif(box) {
+          // Reinicia o GIF do primeiro frame: troca o <img> por um clone,
+          // assim o Escobar sempre começa no "Não foi dessa vez." a cada
+          // Conferir (sem isso ele aparece no ponto do loop em que estava).
+          if (!box) return;
+          var img = box.querySelector('img.invite-photo');
+          if (!img) return;
+          var clone = img.cloneNode(false);
+          img.parentNode.replaceChild(clone, img);
+        }
+
         function updateOutcome(best) {
           // Sena (6): meme da torcida comemorando com "Ficamos ricos!!!".
           // De 0 a 5: Escobar esperando no balanço com os dizeres dentro do GIF
           // ("Não foi dessa vez." → "Segunda tem expediente normal." → "Feliz 2027!").
           if (inviteBox) inviteBox.hidden = !(best <= 5);
           if (richBox) richBox.hidden = best !== 6;
+          restartGif(best === 6 ? richBox : inviteBox);
         }
 
         function prizeLabel(hits) {
