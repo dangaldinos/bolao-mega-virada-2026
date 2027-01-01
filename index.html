@@ -431,17 +431,17 @@
         <h2 class="draw-heading">Digite os números sorteados</h2>
         <div class="draw-boxes" role="group" aria-label="Digite os números sorteados">
           <label class="sr-only" for="draw0">Dezena 1</label>
-          <input class="draw-box" id="draw0" type="text" value="07" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" aria-describedby="resultMessage" />
+          <input class="draw-box" id="draw0" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" aria-describedby="resultMessage" />
           <label class="sr-only" for="draw1">Dezena 2</label>
-          <input class="draw-box" id="draw1" type="text" value="10" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
+          <input class="draw-box" id="draw1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
           <label class="sr-only" for="draw2">Dezena 3</label>
-          <input class="draw-box" id="draw2" type="text" value="11" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
+          <input class="draw-box" id="draw2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
           <label class="sr-only" for="draw3">Dezena 4</label>
-          <input class="draw-box" id="draw3" type="text" value="13" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
+          <input class="draw-box" id="draw3" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
           <label class="sr-only" for="draw4">Dezena 5</label>
-          <input class="draw-box" id="draw4" type="text" value="24" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
+          <input class="draw-box" id="draw4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
           <label class="sr-only" for="draw5">Dezena 6</label>
-          <input class="draw-box" id="draw5" type="text" value="44" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
+          <input class="draw-box" id="draw5" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" />
         </div>
         <button class="check-button" type="submit">Conferir</button>
         <button class="clear-button" id="clearButton" type="button" aria-label="Limpar as 6 dezenas">Limpar</button>
@@ -1165,8 +1165,9 @@
           check();
         });
 
-        // Resultado já preenchido e conferido ao abrir.
-        check();
+        // Abre limpa: caixinhas vazias, sem mensagem e sem fotos.
+        // A tabela mostra os jogos sem acertos até a primeira conferência.
+        renderBlank();
       })();
     </script>
   </body>
